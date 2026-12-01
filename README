@@ -1,3 +1,6 @@
-LOVE2D-MULTI-DISPLAY v0.0.1
+PRE-RELEASE-v0.0.1-EARLY-ALPHA
 
 Pop-out windows tested on Linux with love .. Windows, macOS, .love and fused builds are untested.
+
+Tests conclude framework functions on linux tests... Will test windows tomorrow + MacOS soon when
+Monolith integration is completed...
