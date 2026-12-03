@@ -1,6 +1,50 @@
-PRE-RELEASE-v0.0.1-EARLY-ALPHA
+LOVE2d-multi-display
+PRE-RELEASE-v0.0.2-EARLY-ALPHA
 
-Pop-out windows tested on Linux with love .. Windows, macOS, .love and fused builds are untested.
+WHAT IT DOES
 
-Tests conclude framework functions on linux tests... Will test windows tomorrow + MacOS soon when
-Monolith integration is completed...
+multidisplay is a small library for LÖVE 11.x that lets you split a game's
+tool UI into dockable panes and pop any pane out into its own window, so it
+can be moved to another monitor. It also provides layout helpers for
+ultrawide displays.
+
+  - Dockable panes: drag a header to swap panes, drag the dividers to resize.
+  - Pop-out windows: click a pane's corner icon, or drag its header outside
+    the window, to move it into a separate window. Dock everything back with F5.
+  - Ultrawide support: viewport helpers that show more of a scene on wide
+    panes instead of stretching it.
+  - Pure Lua. It uses only the LuaSocket that already ships with LÖVE.
+
+LÖVE has one window per process, so each popped-out pane runs as a second
+instance of your game and stays in sync with the main one over 127.0.0.1.
+
+This repository is the standalone home of the library (libs/multidisplay)
+plus a demo: three dockable tools editing a live scene.
+
+USAGE
+
+Run the demo from the repository root:
+
+    love .
+
+To use the library in your own game, copy libs/multidisplay into your
+project. Setup is documented at the top of libs/multidisplay/init.lua, and
+the options are in libs/multidisplay/dock.lua.
+
+STATUS
+
+Pop-out windows are tested on Linux, running with `love .`. Windows, macOS,
+.love archives and fused builds are untested. The test suite (tests/) passes
+on Linux. Windows testing is next, and macOS after that.
+
+UPDATES
+
+This library is developed inside the Monolith project. This repository will
+keep receiving backports of every change made to libs/multidisplay in
+Monolith, so the two copies stay in step. v0.0.2 includes the latest
+backport: a closing window now finishes sending its final state instead of
+having it cut off.
+
+LICENSE
+
+See licenses/LICENSE.
