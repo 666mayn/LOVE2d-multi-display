@@ -301,7 +301,7 @@ end
 
 function Peer:close()
   self.closed = true
-  self.conn:flush()
+  self.conn:drain(1)       -- a last big message (a window's final state) must not be cut off
   self.conn:close("closed by peer")
 end
 

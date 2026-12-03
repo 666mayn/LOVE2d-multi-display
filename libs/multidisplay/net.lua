@@ -65,6 +65,27 @@ function Conn:flush()
   end
 end
 
+--- Push out whatever is still queued, waiting up to `seconds` for a slow reader, so a final message (a window's last
+--- state, handed over as it closes) is not cut off by close(). Blocks, so call it only just before a graceful close.
+function Conn:drain(seconds)
+  if self.closed or not self.queue[1] then return end
+  pcall(self.sock.settimeout, self.sock, seconds or 1)
+  while self.queue[1] do
+    local frame = self.queue[1]
+    local last, err, partial = self.sock:send(frame, self.offset)
+    if last then
+      table.remove(self.queue, 1)
+      self.queued = self.queued - #frame
+      self.offset = 1
+    else
+      if partial and partial >= self.offset then self.offset = partial + 1 end
+      if err ~= "timeout" then self:close(err) end
+      break                                -- a timeout already waited the full period: give up
+    end
+  end
+  if not self.closed then pcall(self.sock.settimeout, self.sock, 0) end
+end
+
 -- Pull complete frames out of the receive buffer.
 local function parse(self, messages, limit)
   if self.length == 0 or (self.need and self.length < self.need) then return end
